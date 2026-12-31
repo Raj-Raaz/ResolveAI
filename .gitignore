@@ -1,0 +1,56 @@
+﻿# Environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Datasets
+data/
+
+# Trained models
+/models/*
+vector_store/
+*.pkl
+*.joblib
+*.pth
+*.pt
+
+# Only the models loaded by the API
+!/models/machine_learning/
+/models/machine_learning/*
+!/models/machine_learning/0[1-7]_*.joblib
+!/models/transformers/
+/models/transformers/*
+!/models/transformers/distilbert_intent/
+/models/transformers/distilbert_intent/*
+!/models/transformers/distilbert_intent/*.json
+!/models/transformers/distilbert_intent/vocab.txt
+!/models/transformers/distilbert_intent/model.safetensors
+
+# Notebooks
+/notebooks/
+/evaluation.csv
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Generated reports
+reports/figures/
+reports/metrics/
+
+# Operating system
+.DS_Store
+Thumbs.db

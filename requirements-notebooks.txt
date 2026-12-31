@@ -1,0 +1,10 @@
+-r requirements.txt
+
+jupyter
+ipykernel
+matplotlib
+seaborn
+sqlalchemy
+nltk
+qdrant-client
+langchain-ollama==1.2.0

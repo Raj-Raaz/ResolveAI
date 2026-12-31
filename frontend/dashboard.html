@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>My orders | ResolveAI</title>
+        <link rel="stylesheet" href="/static/customer.css?v=2" />
+        <script defer src="/static/auth.js"></script>
+        <script defer src="/static/dashboard.js?v=4"></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a class="brand" href="/static/dashboard.html?v=2">
+                    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect width="32" height="32" rx="10" fill="#087566" />
+                        <path
+                            d="M8 9h16v11H14l-5 4v-4H8z M12 14l3 3 5-5"
+                            fill="none"
+                            stroke="white"
+                            stroke-width="2"
+                            stroke-linejoin="round"
+                        /></svg
+                    >ResolveAI
+                </a>
+                <a href="/static/dashboard.html?v=2" aria-current="page">Orders</a>
+                <a href="/static/chat.html?v=2">Assistant</a>
+                <button class="plain" onclick="logout()">Log out</button>
+            </nav>
+        </header>
+        <main>
+            <div class="row heading">
+                <div>
+                    <small>ShopNova support</small>
+                    <h1>My orders</h1>
+                </div>
+                <a class="primary" href="/static/chat.html?v=2"
+                    >Chat with AI <span aria-hidden="true">↗</span></a
+                >
+            </div>
+            <div class="workspace">
+                <section class="panel sidebar">
+                    <div class="row">
+                        <h2>Order history</h2>
+                        <span id="count"></span>
+                    </div>
+                    <input
+                        type="search"
+                        id="search"
+                        aria-label="Search orders"
+                        placeholder="Search ID or status"
+                    />
+                    <div id="orders" aria-label="Orders">Loading orders…</div>
+                </section>
+                <div class="content">
+                    <section class="panel summary" id="summary" hidden>
+                        <div class="banner">
+                            <div class="row">
+                                <h2 id="orderId"></h2>
+                                <span id="status"></span>
+                            </div>
+                            <div class="total" id="amount"></div>
+                            <svg viewBox="0 0 140 120" aria-hidden="true">
+                                <path
+                                    d="M14 30 70 4l56 26v59l-56 27-56-27zM14 30l56 27 56-27M70 57v59M37 19l57 27v22l10-5V41L48 14M25 75l22 11m-22-3 12 6"
+                                />
+                            </svg>
+                        </div>
+                        <div id="details" role="status"></div>
+                    </section>
+                    <section class="panel help">
+                        <h2>Get support</h2>
+                        <form id="supportForm">
+                            <div class="actions" role="group" aria-label="Support request">
+                                <button type="button" data-action="ticket" aria-pressed="true">
+                                    New ticket
+                                </button>
+                                <button type="button" data-action="escalate" aria-pressed="false">
+                                    Escalation
+                                </button>
+                                <button type="button" data-action="refund" aria-pressed="false">
+                                    Refund
+                                </button>
+                            </div>
+                            <label id="ticketLabel" hidden
+                                >Ticket ID<input id="ticketId" placeholder="TKT…"
+                            /></label>
+                            <label
+                                >Describe your issue<textarea
+                                    required
+                                    id="reason"
+                                    rows="3"
+                                    placeholder="What happened?"
+                                ></textarea>
+                            </label>
+                            <button class="primary" id="submitRequest">Create ticket</button>
+                            <p id="result" role="status"></p>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

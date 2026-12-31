@@ -1,0 +1,1 @@
+models/transformers/distilbert_intent/model.safetensors filter=lfs diff=lfs merge=lfs -text
