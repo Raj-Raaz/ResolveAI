@@ -21,10 +21,7 @@ for name in ("app.rag", "app.predictions"):
 
 memory = InMemorySaver()
 memory.setup = lambda: None
-with (
-    patch("transformers.pipeline"),
-    patch("langgraph.checkpoint.postgres.PostgresSaver", return_value=memory),
-):
+with patch("langgraph.checkpoint.postgres.PostgresSaver", return_value=memory):
     from app import agents
 
     import_module("app.main")  # Load FastAPI while model loading is patched.

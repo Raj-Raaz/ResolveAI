@@ -13,7 +13,6 @@ from psycopg.errors import UniqueViolation
 from psycopg.rows import dict_row
 from pydantic import BaseModel, Field, PastDate
 from starlette.concurrency import iterate_in_threadpool, run_in_threadpool
-from transformers import pipeline
 
 from app import agents, metrics
 from app.agents import (
@@ -35,6 +34,7 @@ from app.auth import (
 )
 from app.guardrails import BLOCKED_OUTPUT, allowed, checked_stream, input_reply, rails
 from app.predictions import (
+    classifier,
     customer_segment,
     delivery_forecast,
     ticket_dissatisfaction,
@@ -194,11 +194,6 @@ def customer_insights(owner: str, reviewer: dict = Depends(require_reviewer)):
             "segment": customer_segment(cur, owner),
             "latest_resolved": ticket_dissatisfaction(cur, owner),
         }
-
-
-classifier = pipeline(
-    "text-classification", model=str(ROOT / "models/transformers/distilbert_intent"), device=-1
-)
 
 
 class TicketInput(BaseModel):

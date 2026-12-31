@@ -3,6 +3,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from psycopg.rows import dict_row
+from transformers import pipeline
 
 from app.auth import customer_id
 from database.connection import get_connection
@@ -15,6 +16,9 @@ priority = joblib.load(models / "04_ticket_priority_prediction.joblib")
 resolution = joblib.load(models / "05_resolution_time_prediction.joblib")
 dissatisfaction = joblib.load(models / "06_customer_dissatisfaction.joblib")
 segmentation = joblib.load(models / "07_customer_segmentation.joblib")
+classifier = pipeline(
+    "text-classification", model=str(models.parent / "transformers/distilbert_intent"), device=-1
+)
 
 
 def delivery_forecast(order_id, connection=get_connection):
