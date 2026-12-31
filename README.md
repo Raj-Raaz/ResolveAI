@@ -29,7 +29,17 @@ Open [ResolveAI](http://127.0.0.1:8000) or check [health](http://127.0.0.1:8000/
 
 Install Git LFS before cloning. Run `git lfs pull` before building locally if the DistilBERT weights are missing. Training data, evaluation CSV, notebooks and .env stay local.
 
-Pushes and pull requests to main run Ruff and Pytest with mocked services. To publish a Docker image after checks pass, choose **Actions → ResolveAI → Run workflow** on main. The image is tagged with the commit SHA and `latest` in GitHub Container Registry. Deployment to Instabox is separate. Keep the database URL and API keys on the deployment host.
+Pull requests to main run Ruff and Pytest with mocked services. A push to main or **Actions → ResolveAI → Run workflow** on main also publishes the Docker image to GitHub Container Registry and deploys that build by digest after checks pass. The latest tag indicates a published build, even if deployment fails.
+
+Set single-line repository secrets `INSTABOX_API_KEY`, `INSTABOX_MACHINE_ID`, `DATABASE_URL`, `GROQ_API_KEY` and `JWT_SECRET_KEY`. The runner uses the first two to authenticate and select the machine. The SDK sends a short-lived registry token and the three app secrets through remote standard input. Docker receives the app secrets as container environment variables, visible to Docker administrators. Treat the host and deployment workflow as trusted.
+
+Run `bash tests/deploy.sh` for simulated checks without server access. The deployment checks required utilities, including Docker, Bash, flock, curl, ss and GNU timeout. Before pulling and again before replacement it requires 4 GiB of available RAM and checks TCP listeners and Docker port mappings. Port 8001 must be free for a first install. An upgrade requires the same running ResolveAI container, repository label and loopback binding on both checks.
+
+The script checks for 6.5 GiB free on the root filesystem for the first pull, 4 GiB for updates and 2 GiB after pulling. These thresholds assume Docker storage on the root filesystem. Allow extra space for layer extraction and avoid running both projects' updates together.
+
+ResolveAI uses 1 CPU, 2 GiB RAM and host loopback port 8001. Confirm `curl -fsS http://127.0.0.1:8001/health` on the machine. For external access, configure a separate private HTTPS route to 8001 and verify it from another device. Keep 8000 unchanged. Rotate demo passwords before sharing and check login, an order lookup and a Groq reply.
+
+During updates ResolveAI briefly stops. On startup failure the script attempts to restore the previous container and check its health. Exit 70 means rollback needs investigation. After a timeout inspect `resolveai` and `resolveai-previous` before retrying. Rollback does not undo database updates. The health endpoint checks HTTP availability only.
 
 ## Chat metrics
 
