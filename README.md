@@ -1,21 +1,41 @@
 # ResolveAI
 
-**An English and Hinglish support assistant for ShopNova, a fictional online store.** Customers can track a parcel, ask about a return, and follow a ticket through human review in one conversation. Reviewers see the customer's concern, ticket details, and model predictions alongside the case.
+**[Open the live demo](https://8001-agrkmrtlgbcr5jwyhvjmtfpn4m.instabox.tech/)** · [Architecture](#architecture) · [Evaluation](#evaluation) · [Run locally](#run-locally)
 
-[Try the demo](#demo) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Run locally](#run-locally) · [Deployment](#deployment)
+Explore both sides of ShopNova, a fictional online store. Ask the assistant about an order in English or Hinglish, then switch to the reviewer dashboard to see how a support case is handled.
 
-## Demo
+## Demo logins
 
-Enter the ID in the **Customer ID** field on the ShopNova sign-in page. Ask the project owner for the demo password privately.
+Use the [same login page](https://8001-agrkmrtlgbcr5jwyhvjmtfpn4m.instabox.tech/) for both roles. Enter the ID in **Customer ID** and click **Login**. No registration is required.
 
-| Role | Sign-in ID | What to explore |
-| --- | --- | --- |
-| Customer | `CUST900003` | Ask policy questions and explore the customer dashboard. |
-| Reviewer | `RESOLVEAI1` | Inspect open tickets, escalations, refund decisions and chat metrics. |
+| Role | Customer ID | Password | Start here |
+| --- | --- | --- | --- |
+| Customer | `CUST910001` | `ShopNovaDemo7` | Select `ORD910001` and click **Chat with AI**. |
+| Reviewer | `RESOLVEAI1` | `resolveai1` | Explore tickets, escalations, refund reviews and 24-hour chat metrics. |
 
-The new customer starts with an empty order history. Try **“How do I cancel an order?”** and **“Dispatch ke baad kya hoga?”** in the same chat. For an account with existing orders, select one in the dashboard, ask **“What did I buy?”**, then **“Kitna pay kiya tha?”** and **“Can I return it?”**
+> **Shared live demo.** Use fictional details only. Anyone with the reviewer login can see and change all support cases. Decisions persist for other visitors. Please act only on tickets you create. Refunds are simulated and never transfer money.
 
-Use only fictional information. Support actions change the shared demo data. A refund approval is simulated and never moves money.
+## Five customer scenarios
+
+All five customer accounts use **`ShopNovaDemo7`**. Start a new chat and paste a question from the table. Ask the follow-up in the same chat to test conversation memory.
+
+| Customer ID | First question | Follow-up | Second order to try |
+| --- | --- | --- | --- |
+| `CUST910001` | What did I order in ORD910001? | Can I still cancel it? | `ORD910002` · Bluetooth speaker discount |
+| `CUST910002` | When was ORD910003 delivered? | Iska return period kitna hai? | `ORD910004` · Pencil kit payment breakdown |
+| `CUST910003` | Can I replace the shirt in ORD910005? | What is the deadline? | `ORD910006` · Board game cancellation reason |
+| `CUST910004` | Track my parcel for ORD910007. | Kaunsa courier hai? | `ORD910008` · USB-C cable warranty |
+| `CUST910005` | Was the refund for ORD910009 completed? | How much was refunded? | `ORD910010` · Bedsheet return eligibility |
+
+To test topic switching, ask about the second order by ID. For a policy question, try **“Can I cancel after dispatch?”** Order statuses may change as other visitors use the demo. Return and replacement windows depend on delivery dates.
+
+## Try the reviewer workflow
+
+1. **Customer** — Sign in as `CUST910002`, select `ORD910003`, choose **New ticket** and enter a fictional concern. Click **Create ticket** and copy the ticket ID.
+2. **Reviewer** — Log out and sign in as `RESOLVEAI1`. Search for the ticket ID, select the case and inspect its priority and available predictions. Enter a resolution and click **Resolve ticket**.
+3. **Customer** — Sign back in as `CUST910002`. Open **Chat with AI** and ask **“What did the reviewer decide for ticket [paste ticket ID]?”**
+
+The first visit may take a moment while the server wakes. If the reviewer list is empty, click **Refresh** and wait for the queue to load.
 
 ## Architecture
 
